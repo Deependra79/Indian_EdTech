@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme transitions */
+@layer base {
+  * {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Responsive utilities */
+@layer utilities {
+  .text-responsive {
+    @apply text-sm sm:text-base lg:text-lg;
+  }
+  
+  .heading-responsive {
+    @apply text-lg sm:text-xl md:text-2xl lg:text-3xl;
+  }
+  
+  .padding-responsive {
+    @apply p-3 sm:p-4 md:p-6;
+  }
+  
+  .margin-responsive {
+    @apply m-2 sm:m-3 md:m-4;
+  }
+  
+  .space-responsive {
+    @apply space-y-2 sm:space-y-3 md:space-y-4;
+  }
+  
+  .rounded-responsive {
+    @apply rounded-lg sm:rounded-xl md:rounded-2xl;
+  }
+  
+  .icon-responsive {
+    @apply w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6;
+  }
+  
+  .button-responsive {
+    @apply px-3 py-2 sm:px-4 sm:py-3 md:px-6 md:py-4;
+  }
+}
+
+/* Mobile-first responsive design */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Nunito', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Ensure proper touch targets on mobile */
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Improve text readability on small screens */
+  @media (max-width: 640px) {
+    body {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+}
+
+/* Custom scrollbar for better mobile experience */
+@layer components {
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #6366f1 transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+    border-radius: 3px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #4f46e5, #7c3aed);
+  }
+}
+
+/* Responsive animations */
+@layer utilities {
+  .animate-fade-in-responsive {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    from { 
+      opacity: 0; 
+      transform: translateY(10px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+  
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+  
+  .animate-bounce-slow {
+    animation: bounce 2s infinite;
+  }
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 640px) {
+  .mobile-optimized {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .mobile-touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  .mobile-text {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  
+  .mobile-spacing {
+    padding: 12px;
+    margin: 8px;
+  }
+}
+
+/* Tablet optimizations */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .tablet-optimized {
+    max-width: 90vw;
+  }
+}
+
+/* Desktop enhancements */
+@media (min-width: 1025px) {
+  .desktop-optimized {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+/* Theme-specific styles */
+@layer components {
+  /* Dark mode specific styles */
+  .dark {
+    color-scheme: dark;
+  }
+  
+  /* Light mode specific styles */
+  .light {
+    color-scheme: light;
+  }
+  
+  /* Smooth theme transitions */
+  .theme-transition {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  /* Theme-aware shadows */
+  .theme-shadow {
+    @apply shadow-gray-200/20 dark:shadow-gray-900/20;
+  }
+  
+  /* Theme-aware borders */
+  .theme-border {
+    @apply border-gray-200 dark:border-gray-700;
+  }
+  
+  /* Theme-aware backgrounds */
+  .theme-bg {
+    @apply bg-white dark:bg-gray-900;
+  }
+  
+  .theme-bg-secondary {
+    @apply bg-gray-50 dark:bg-gray-800;
+  }
+  
+  /* Theme-aware text colors */
+  .theme-text {
+    @apply text-black dark:text-white;
+  }
+  
+  .theme-text-secondary {
+    @apply text-gray-600 dark:text-gray-300;
+  }
+}
+
+/* PDF FlipBook alignment fixes */
+.pdf-page {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Ensure react-pdf Page component is properly centered */
+.react-pdf__Page {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.react-pdf__Page__canvas {
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+/* HTMLFlipBook centering */
+.stf__block {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.stf__item {
+  margin: 0 auto !important;
+}
+
+/* PDF-specific styles for lesson plan generation */
+@layer utilities {
+  /* Prevent page breaks within elements */
+  .pdf-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  /* Hide elements in PDF/print */
+  .no-print {
+    @media print {
+      display: none !important;
+    }
+  }
+}
+
+/* Print media queries for PDF optimization */
+@media print {
+  body {
+    background: white !important;
+  }
+  
+  /* Ensure proper page breaks */
+  .pdf-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  /* Hide non-essential elements */
+  .no-print {
+    display: none !important;
+  }
+  
+  /* Optimize colors for print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
